@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard for Bus Tracker — manage buses, routes, and simulation.">
+  <title>LNMIIT Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/demand.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-icon">🚌</span>
+      <span>LNMIIT Admin</span>
+    </div>
+    <div class="nav-center">
+      <a href="/index.html" class="nav-link">Departures</a>
+      <a href="/admin.html" class="nav-link active">Admin Panel</a>
+    </div>
+    <div class="nav-right">
+      <!-- Populated by role.js -->
+    </div>
+  </nav>
+
+  <!-- Access Guard Overlay -->
+  <div id="access-guard" style="display:none; position:fixed; inset:0; background:rgba(7,7,13,0.95); backdrop-filter:blur(8px); z-index:500; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;">
+    <div style="font-size:3rem;">🔒</div>
+    <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--accent-gold); text-transform:uppercase; letter-spacing:2px;">Admin Access Only</div>
+    <div style="color:var(--text-muted); font-size:0.95rem;">Please log in to access the admin dashboard.</div>
+    <a href="/login.html" class="btn btn-sm" style="margin-top:8px;">Go to Login</a>
+  </div>
+
+  <div class="container admin-page" id="admin-content">
+    <!-- Header -->
+    <div class="admin-header">
+      <div>
+        <div class="admin-page-label">LNMIIT BUS CONTROL</div>
+        <h1 class="admin-title">Dashboard</h1>
+        <p class="admin-subtitle">Manage buses, notices and simulation</p>
+      </div>
+      <div class="admin-actions">
+        <!-- Add bus removed as per request -->
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card gold">
+        <div class="stat-icon">🚌</div>
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Total Buses</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">➤</div>
+        <div class="stat-value" id="stat-active">0</div>
+        <div class="stat-label">In Transit</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">⚠</div>
+        <div class="stat-value" id="stat-delayed">0</div>
+        <div class="stat-label">Delayed</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">✓</div>
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <!-- Bus Table -->
+    <div class="admin-table-wrapper">
+      <div class="admin-table-topbar">
+        <div class="admin-table-title">All Buses</div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Bus Number</th>
+            <th>Route</th>
+            <th>Departure</th>
+            <th>Status</th>
+            <th>Delay</th>
+          </tr>
+        </thead>
+        <tbody id="bus-table-body">
+          <tr>
+            <td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted);">
+              <div class="spinner" style="margin:0 auto 12px;"></div>
+              Loading buses...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- Email Recipient Management -->
+    <div class="admin-table-wrapper" style="margin-top: 2rem;">
+      <div class="admin-table-topbar">
+        <div class="admin-table-title">Notice Email Recipients</div>
+      </div>
+      <div style="padding: 1rem;">
+        <div class="recipient-form">
+          <input type="email" id="recipient-email" placeholder="Add recipient email" class="form-input">
+          <button class="btn btn-primary" onclick="addRecipient()">Add Email</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Added</th>
+            </tr>
+          </thead>
+          <tbody id="recipient-table-body">
+            <tr>
+              <td colspan="2" style="text-align:center; padding:20px; color:var(--text-muted);">
+                Loading recipients...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Notice Management -->
+    <div class="admin-table-wrapper" style="margin-top: 2rem;">
+      <div class="admin-table-topbar">
+        <div class="admin-table-title">Notices</div>
+      </div>
+      <div style="padding: 1rem;">
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+          <input type="text" id="notice-title" placeholder="Notice Title (e.g. Extra Bus Added)" class="form-input" style="flex: 1;">
+          <input type="text" id="notice-message" placeholder="Notice Message" class="form-input" style="flex: 2;">
+          <button class="btn btn-primary" onclick="createNotice()">Add Notice</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Message</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="notice-table-body">
+            <tr>
+              <td colspan="3" style="text-align:center; padding:20px; color:var(--text-muted);">
+                Loading notices...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Bus Demand Analysis Section -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="demand-section" id="demand-section">
+
+      <!-- Upload CSV -->
+      <div class="admin-table-wrapper" style="margin-top: 2rem;">
+        <div class="admin-table-topbar">
+          <div class="admin-table-title">📊 Bus Demand Analysis</div>
+        </div>
+        <div class="demand-upload-area">
+          <div class="demand-upload-zone" id="demand-upload-zone">
+            <input type="file" id="csv-file-input" accept=".csv" onchange="onCSVFileSelect(event)">
+            <div class="upload-icon">📄</div>
+            <div class="upload-title">Upload Student Travel Demand CSV</div>
+            <div class="upload-hint">
+              Drag &amp; drop a CSV file here, or click to browse.<br>
+              Columns required: <strong>email</strong>, <strong>departure_date</strong>, <strong>time</strong>, <strong>direction</strong>
+            </div>
+            <div class="upload-file-name" id="upload-file-name"></div>
+          </div>
+          <div class="demand-upload-actions">
+            <button class="btn btn-primary" id="btn-upload-csv" onclick="uploadCSV()">
+              ⬆ Upload &amp; Process
+            </button>
+            <button class="btn btn-sm" onclick="downloadSampleCSV()">
+              📥 Download Sample CSV
+            </button>
+            <button class="btn btn-primary" id="btn-analyze-demand" onclick="runDemandAnalysis()">
+              📊 Analyze Demand
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="clearDemandData()" style="margin-left: auto;">
+              🗑️ Clear All Data
+            </button>
+          </div>
+          <div class="demand-upload-result" id="upload-result"></div>
+        </div>
+        <div class="demand-analysis-summary" id="analysis-summary"></div>
+      </div>
+
+      <!-- Demand Alerts -->
+      <div class="admin-table-wrapper" style="margin-top: 1rem;">
+        <div class="admin-table-topbar">
+          <div class="admin-table-title">🚨 Demand Alerts</div>
+        </div>
+        <div class="alert-filter-tabs">
+          <button class="alert-filter-tab active" data-status="pending" onclick="filterAlerts('pending')">Pending</button>
+          <button class="alert-filter-tab" data-status="resolved" onclick="filterAlerts('resolved')">Resolved</button>
+          <button class="alert-filter-tab" data-status="dismissed" onclick="filterAlerts('dismissed')">Dismissed</button>
+          <button class="alert-filter-tab" data-status="all" onclick="filterAlerts('all')">All</button>
+        </div>
+        <div class="demand-alerts-area" id="demand-alerts-container">
+          <div class="demand-empty">
+            <div class="demand-empty-icon">📋</div>
+            <div>Upload student responses and run analysis to see demand alerts.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Calendar Periods -->
+      <div class="admin-table-wrapper" style="margin-top: 1rem;">
+        <div class="admin-table-topbar">
+          <div class="admin-table-title">📅 Academic Calendar — Holiday Periods</div>
+        </div>
+        <div class="calendar-periods" id="calendar-periods-list">
+          <div class="demand-empty">Loading calendar…</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Simulation Control Panel -->
+    <div class="sim-panel" id="sim-panel" style="margin-top: 2rem;">
+      <div class="sim-title">
+        <span>⚙</span> Simulation Controls
+        <span id="sim-status-badge" class="badge badge-muted" style="margin-left:8px; font-size:0.65rem;">IDLE</span>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:18px; line-height:1.6;">
+        Use <strong style="color:var(--text-secondary);">Reset Simulation</strong> to reschedule all buses for a fast 5-minute demo journey starting from now.
+        Use <strong style="color:var(--text-secondary);">Re-seed Database</strong> to re-scrape the LNMIIT website and rebuild the schedule from scratch.
+      </p>
+      <div class="sim-controls">
+        <button class="btn btn-warning" id="btn-reset-sim" onclick="resetSimulation()">
+          <span id="reset-sim-icon">↺</span> Reset Simulation
+        </button>
+        <button class="btn btn-danger" id="btn-seed-db" onclick="seedDatabase()">
+          <span id="seed-db-icon">⬇</span> Re-seed Database
+        </button>
+      </div>
+      <div id="sim-log" style="margin-top:14px; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); min-height:20px;"></div>
+    </div>
+
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/role.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/demand.js"></script>
+</body>
+</html>

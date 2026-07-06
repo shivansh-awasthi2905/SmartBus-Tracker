@@ -1,0 +1,449 @@
+/* ========================================
+   Bus Demand Analysis — Admin Panel Section
+   ======================================== */
+
+/* ── Section Container ── */
+.demand-section {
+  margin-top: 2rem;
+}
+
+.demand-section .admin-table-wrapper {
+  margin-bottom: 0;
+}
+
+/* ── Upload Area ── */
+.demand-upload-area {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.demand-upload-zone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--t-mid);
+  background: var(--bg-tertiary);
+  position: relative;
+}
+
+.demand-upload-zone:hover,
+.demand-upload-zone.dragover {
+  border-color: var(--amber);
+  background: rgba(10, 66, 117, 0.04);
+  box-shadow: 0 0 16px rgba(10, 66, 117, 0.08);
+}
+
+.demand-upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.upload-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.upload-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.upload-file-name {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--amber);
+  margin-top: 8px;
+  display: none;
+}
+
+.upload-file-name.visible {
+  display: block;
+}
+
+/* ── Upload Actions ── */
+.demand-upload-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Upload Result ── */
+.demand-upload-result {
+  display: none;
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+}
+
+.demand-upload-result.visible {
+  display: block;
+}
+
+.upload-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.upload-result-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+}
+
+.upload-result-stat .stat-num {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.upload-result-stat .stat-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.upload-result-stat.success .stat-num { color: var(--emerald); }
+.upload-result-stat.warning .stat-num { color: var(--amber); }
+.upload-result-stat.error .stat-num { color: var(--crimson); }
+
+.upload-errors-list {
+  max-height: 120px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--crimson);
+  line-height: 1.7;
+  padding-left: 1rem;
+}
+
+/* ── Alert Cards ── */
+.demand-alerts-area {
+  padding: 1rem;
+}
+
+.demand-alert-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all var(--t-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+.demand-alert-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--crimson);
+}
+
+.demand-alert-card.resolved::before {
+  background: var(--emerald);
+}
+
+.demand-alert-card.dismissed::before {
+  background: var(--text-muted);
+}
+
+.demand-alert-card:hover {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.alert-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.alert-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-headline {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.alert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.alert-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.alert-meta-item .meta-icon {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.alert-demand-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-card);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.alert-demand-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--amber) 100%);
+  transition: width var(--t-slow);
+}
+
+.alert-demand-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-xl);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.alert-badge.pending {
+  background: var(--crimson-glow);
+  color: var(--crimson);
+  border: 1px solid rgba(255, 71, 87, 0.2);
+}
+
+.alert-badge.resolved {
+  background: var(--emerald-glow);
+  color: var(--emerald);
+  border: 1px solid rgba(0, 230, 118, 0.2);
+}
+
+.alert-badge.dismissed {
+  background: rgba(128, 128, 160, 0.08);
+  color: var(--text-muted);
+  border: 1px solid rgba(128, 128, 160, 0.15);
+}
+
+/* ── Add Bus Button ── */
+.btn-add-bus {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dim) 100%);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  padding: 6px 14px;
+  font-size: 0.76rem;
+}
+
+.btn-add-bus:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(0, 230, 118, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-dismiss {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 6px 14px;
+  font-size: 0.76rem;
+}
+
+.btn-dismiss:hover:not(:disabled) {
+  color: var(--text-secondary);
+  border-color: var(--text-muted);
+}
+
+/* ── Empty State ── */
+.demand-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.demand-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+
+/* ── Analysis Summary ── */
+.demand-analysis-summary {
+  display: none;
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  margin: 0 1rem 1rem;
+}
+
+.demand-analysis-summary.visible {
+  display: block;
+}
+
+/* ── Calendar Section ── */
+.calendar-periods {
+  padding: 1rem;
+}
+
+.calendar-period-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  transition: all var(--t-fast);
+}
+
+.calendar-period-card:hover {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.period-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.period-info {
+  flex: 1;
+}
+
+.period-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.period-dates {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Filter Tabs ── */
+.alert-filter-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.alert-filter-tab {
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.alert-filter-tab:hover {
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.alert-filter-tab.active {
+  background: rgba(10, 66, 117, 0.08);
+  color: var(--amber);
+  border-color: rgba(10, 66, 117, 0.2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .demand-alert-card {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .alert-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .demand-upload-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live bus departure board — City Central Terminal. Real-time bus tracking and schedules.">
+  <title>LNMIIT Bus Departures</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/board.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-icon">🚌</span>
+      <span>LNMIIT Bus System</span>
+    </div>
+    <div class="nav-center">
+      <a href="/index.html" class="nav-link active">Departures</a>
+      <a href="/admin.html" class="nav-link admin-only" id="admin-nav-link" style="display:none;">Admin Panel</a>
+    </div>
+    <div class="nav-right">
+      <!-- Populated by role.js -->
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="board-header">
+      <div class="board-header-left">
+        <div class="board-terminal-label">LNMIIT CAMPUS</div>
+        <h1 class="board-title">Departures</h1>
+      </div>
+      <div class="board-clock">
+        <div id="clock-time">--:--:--</div>
+        <div class="clock-date" id="clock-date">---</div>
+      </div>
+    </div>
+
+    <!-- Notices Banner -->
+    <div id="notice-banner" style="display:none; background: rgba(255,193,7,0.1); border-left: 4px solid var(--accent-gold); padding: 12px 16px; margin-bottom: 20px; border-radius: 4px;">
+      <div style="color: var(--accent-gold); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+        <span>⚠️</span> <span id="notice-banner-title">Important Notice</span>
+      </div>
+      <div id="notice-banner-message" style="color: var(--text-primary); font-size: 0.95rem;"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="board-controls">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+        <button class="filter-btn" data-filter="on-time" id="filter-ontime">On Time</button>
+        <button class="filter-btn" data-filter="delayed" id="filter-delayed">Delayed</button>
+        <button class="filter-btn" data-filter="in-transit" id="filter-transit">In Transit</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" class="search-input" id="search-input" placeholder="Search destination...">
+      </div>
+      <div class="live-indicator">
+        <span class="live-dot" id="update-dot"></span>
+        <span class="live-text">LIVE</span>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="board-table">
+      <div class="board-table-header">
+        <span>Bus</span>
+        <span>Destination</span>
+        <span>Departs</span>
+        <span>Status</span>
+        <span>Track</span>
+      </div>
+      <div id="board-body">
+        <div class="board-loading">
+          <div class="spinner"></div>
+          <span class="board-loading-text">Loading departures...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/role.js"></script>
+  <script src="/js/board.js"></script>
+</body>
+</html>

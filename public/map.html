@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live bus tracking map — follow your bus in real-time.">
+  <title>LNMIIT Live Tracking</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/map.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-icon">🚌</span>
+      <span>LNMIIT Bus System</span>
+    </div>
+    <div class="nav-center">
+      <a href="/index.html" class="nav-link">Departures</a>
+      <a href="/map.html" class="nav-link active">Live Map</a>
+      <a href="/admin.html" class="nav-link admin-only" id="admin-nav-link" style="display:none;">Admin Panel</a>
+    </div>
+    <div class="nav-right">
+      <div class="role-toggle-wrap" title="Switch between Admin and Visitor mode">
+        <span class="role-label user-label">Visitor</span>
+        <label class="role-toggle" for="role-switch">
+          <input type="checkbox" id="role-switch">
+          <span class="role-track">
+            <span class="role-thumb"></span>
+          </span>
+        </label>
+        <span class="role-label admin-label">Admin</span>
+      </div>
+      <div class="role-badge" id="role-badge">
+        <span class="role-dot"></span>
+        <span id="role-badge-text">Visitor</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="map-wrapper">
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Not visible overlay (shown when bus location is hidden) -->
+    <div class="map-not-visible" id="not-visible-overlay" style="display:none;">
+      <div class="map-not-visible-icon">📡</div>
+      <div class="map-not-visible-text">Location Not Available</div>
+      <p style="color:var(--text-muted); font-size:0.9rem; text-align:center; max-width:300px;">
+        Bus location is not visible yet. The bus hasn't started its journey.
+      </p>
+      <a href="/index.html" class="btn" style="margin-top:12px;">← Back to Board</a>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="map-info-panel" id="info-panel">
+      <div class="panel-header">
+        <span class="panel-bus-number" id="panel-bus-number">---</span>
+        <button class="panel-back" onclick="window.location.href='/index.html'">← Board</button>
+      </div>
+
+      <!-- Status -->
+      <div class="info-card">
+        <div class="info-card-title">Current Status</div>
+        <div id="panel-status"><span class="badge badge-not-started">Loading...</span></div>
+      </div>
+
+      <!-- ETA Grid -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-title">Next Stop</div>
+          <div class="info-card-value" id="panel-next-stop">--</div>
+          <div class="info-card-sub" id="panel-next-eta">ETA: --</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Final Destination</div>
+          <div class="info-card-value" id="panel-final-stop">--</div>
+          <div class="info-card-sub" id="panel-final-eta">ETA: --</div>
+        </div>
+      </div>
+
+<!-- Route Stops -->
+      <div class="info-card">
+        <div class="info-card-title">Route Stops</div>
+        <ul class="route-stops" id="panel-stops"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/role.js"></script>
+  <script src="/js/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+/* ========================================
+   Map Page Styles
+   ======================================== */
+
+.map-wrapper {
+  display: flex;
+  height: calc(100vh - 61px);
+  position: relative;
+}
+
+#map {
+  flex: 1;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Override Leaflet defaults for dark theme */
+.leaflet-container {
+  background: #f8f9fa;
+}
+
+.leaflet-control-zoom a {
+  background: var(--bg-secondary) !important;
+  color: #333 !important;
+  border-color: var(--border-color) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--bg-tertiary) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.7rem !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+/* — Info Panel (Sidebar) — */
+.map-info-panel {
+  width: 360px;
+  background: #ffffff;
+  box-shadow: -2px 0 20px rgba(0,0,0,0.1);
+  border-left: 1px solid var(--border-color);
+  padding: 28px 24px;
+  overflow-y: auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-bus-number {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.panel-back {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-fast);
+}
+
+.panel-back:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* — Info Cards — */
+.info-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.info-card-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.info-card-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.info-card-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* — Route Stops List — */
+.route-stops {
+  list-style: none;
+  padding: 0;
+}
+
+.route-stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  position: relative;
+}
+
+.route-stop:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 28px;
+  bottom: -10px;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.stop-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.stop-dot.active {
+  border-color: var(--amber);
+  background: var(--accent-gold);
+  box-shadow: 0 0 10px rgba(245, 166, 35, 0.4);
+}
+
+.stop-dot.completed {
+  border-color: var(--accent-green);
+  background: var(--accent-green);
+}
+
+.stop-info {
+  flex: 1;
+}
+
+.stop-name-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.stop-time-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* — Not visible overlay — */
+.map-not-visible {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 360px;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  gap: 16px;
+}
+
+.map-not-visible-icon {
+  font-size: 4rem;
+  opacity: 0.3;
+}
+
+.map-not-visible-text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* — Custom popup — */
+.leaflet-popup-content-wrapper {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.leaflet-popup-content {
+  color: #333 !important;
+  font-family: var(--font-body) !important;
+  margin: 12px 16px !important;
+  font-size: 0.9rem !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.popup-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--amber);
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+/* — Responsive — */
+@media (max-width: 768px) {
+  .map-info-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 45vh;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .map-not-visible {
+    right: 0;
+  }
+}
+
+/* ── Bus Picker (no-ID mode) ── */
+.bus-picker-page {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.bus-picker-inner {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bus-picker-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.bus-picker-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.bus-picker-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.picker-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picker-message {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.picker-message.error {
+  color: var(--accent-red);
+}
+
+.picker-bus-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all var(--t-mid);
+  position: relative;
+  overflow: hidden;
+}
+.picker-bus-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background var(--t-fast);
+}
+.picker-bus-card:hover {
+  border-color: var(--border-color);
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.picker-bus-card:hover::before {
+  background: var(--amber);
+}
+
+.picker-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.picker-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+.picker-disabled::before { background: transparent !important; }
+
+.picker-bus-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.picker-bus-num {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  min-width: 48px;
+  text-align: center;
+}
+
+.picker-bus-dest {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+
+.picker-bus-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.picker-platform {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+.picker-platform strong {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.stop-marker-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--accent-gold, #f5a623);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(245,166,35,0.5);
+}
